@@ -17,6 +17,20 @@ Replace this paragraph with your own summary of what your version does.
 
 ## How The System Works
 
+Explain your design in plain language.
+
+Some prompts to answer:
+
+- What features does each `Song` use in your system
+  - For example: genre, mood, energy, tempo
+- What information does your `UserProfile` store
+- How does your `Recommender` compute a score for each song
+- How do you choose which songs to recommend
+
+You can include a simple diagram or bullet list if helpful.
+
+Each `Song` in the system stores ten features: `id`, `title`, `artist`, `genre`, `mood`, `energy` (0-1 scale), `tempo_bpm`, `valence` (musical positivity), `danceability`, and `acousticness`. The `UserProfile` captures a listener's taste by storing their `favorite_genre` and `favorite_mood` (categorical preferences), `target_energy` (a numerical target they enjoy), and `likes_acoustic` (a boolean indicating production style preference). To compute recommendations, the `Recommender` scores each song using a weighted distance-based algorithm: categorical features (genre and mood) earn full points for exact matches, while numerical features (energy, tempo, danceability, acousticness) are scored based on how close they are to the user's preferences using inverse distance (1 - normalized_distance), with higher weights assigned to genre and mood since they're most important for compatibility. Finally, the system ranks songs by computing a weighted average score across all features and returning the top *k* songs in descending order.
+
 ### Song Features (10 attributes)
 Each `Song` stores: `id`, `title`, `artist`, `genre`, `mood`, `energy` (0–1), `tempo_bpm`, `valence`, `danceability`, and `acousticness`.
 
@@ -86,8 +100,6 @@ If distance exceeds tolerance, award 0 points.
 
 **Preference for high-performing features:**
 - A song that matches on mood and energy but has terrible danceability might still rank well, potentially surprising users who care about danceability
-
----
 
 ---
 
