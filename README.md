@@ -17,19 +17,77 @@ Replace this paragraph with your own summary of what your version does.
 
 ## How The System Works
 
-Explain your design in plain language.
+### Song Features (10 attributes)
+Each `Song` stores: `id`, `title`, `artist`, `genre`, `mood`, `energy` (0–1), `tempo_bpm`, `valence`, `danceability`, and `acousticness`.
 
-Some prompts to answer:
+### User Profile Data
+The `UserProfile` stores:
+- **Categorical preferences:** `favorite_genres`, `favorite_mood`
+- **Numerical targets:** `target_energy`, `target_tempo_bpm`, `target_danceability`, `target_acousticness`
+- **Tolerances:** `energy_tolerance`, `tempo_tolerance`, `dance_tolerance`, `acoust_tolerance` (allow flexibility around targets)
+- **Hard constraints:** `max_energy` (hard upper limit), `dislike_genres` (hard rejection list)
+- **Metadata:** `likes_acoustic` (boolean preference for acoustic sound)
 
-- What features does each `Song` use in your system
-  - For example: genre, mood, energy, tempo
-- What information does your `UserProfile` store
-- How does your `Recommender` compute a score for each song
-- How do you choose which songs to recommend
+### Scoring Algorithm Recipe (Point-Based System)
 
-You can include a simple diagram or bullet list if helpful.
+The system scores each song on a scale of 0–11 points, applied in this order:
 
-Each `Song` in the system stores ten features: `id`, `title`, `artist`, `genre`, `mood`, `energy` (0-1 scale), `tempo_bpm`, `valence` (musical positivity), `danceability`, and `acousticness`. The `UserProfile` captures a listener's taste by storing their `favorite_genre` and `favorite_mood` (categorical preferences), `target_energy` (a numerical target they enjoy), and `likes_acoustic` (a boolean indicating production style preference). To compute recommendations, the `Recommender` scores each song using a weighted distance-based algorithm: categorical features (genre and mood) earn full points for exact matches, while numerical features (energy, tempo, danceability, acousticness) are scored based on how close they are to the user's preferences using inverse distance (1 - normalized_distance), with higher weights assigned to genre and mood since they're most important for compatibility. Finally, the system ranks songs by computing a weighted average score across all features and returning the top *k* songs in descending order.
+**1. Hard Rejects (Immediate Disqualification):**
+- If `song.energy > max_energy` → score = -∞ (disqualified)
+- If `song.genre` in `dislike_genres` → score = -∞ (disqualified)
+
+**2. Categorical Features:**
+- **Genre match:** Exact match → +3.0 points | Similar genre → +1.5 points | Other → 0 points
+- **Mood match:** Exact match → +2.0 points | No match → 0 points
+
+**3. Numerical Features (Distance-Based Scoring):**
+For each numerical feature with a target and tolerance, award points proportional to closeness:
+
+$$\text{Points} = \text{max\_points} \times \left(1 - \frac{|\text{target} - \text{song\_value}|}{2 \times \text{tolerance}}\right)$$
+
+If distance exceeds tolerance, award 0 points.
+
+- **Energy:** 0 to +2.5 points (most important numeric feature)
+- **Tempo:** 0 to +1.5 points
+- **Danceability:** 0 to +1.0 points
+- **Acousticness:** 0 to +1.0 points
+
+**4. Final Score & Ranking:**
+- Sum all feature points (range: 0–11)
+- Sort songs by score (highest first)
+- Return top *k* songs (default k=5)
+
+### Why This Weighting?
+- **Genre (3.0 points)** dominates because it's the broadest preference signal
+- **Mood (2.0 points)** signals emotional/contextual fit
+- **Energy (2.5 points)** differentiates within genre/mood combos (e.g., study vs. workout)
+- **Tempo, Danceability, Acousticness (1.5, 1.0, 1.0)** refine the match
+- **Tolerance bands** prevent brittleness—songs slightly off-target still score well
+
+### Expected Biases & Limitations
+
+**Potential over-prioritization of genre:**
+- A song with the "wrong" genre but perfect mood/energy may rank lower than an acceptable genre match
+- Example: An intense but engaging indie pop song might lose to a mediocre lofi track due to genre weighting
+
+**Tolerance-driven false negatives:**
+- Songs just outside tolerance windows are rejected entirely (0 points) rather than scored on a curve
+- A song at energy 0.55 with tolerance 0.25 (target 0.40) gets 0 points; a song at 0.64 gets 0 points; the boundary is sharp
+
+**No context awareness:**
+- The system doesn't know if the user is studying, working out, or relaxing; one profile can't adapt to multiple contexts
+
+**Small dataset bias:**
+- With only ~18 songs, rare genres or moods may be underrepresented, leading to limited diversity in recommendations
+- New or emerging artists may never appear if they don't match genre/mood exactly
+
+**Cold-start problem for new users:**
+- Without listening history, we must use a generic profile; real Spotify can use collaborative filtering to recommend based on similar users
+
+**Preference for high-performing features:**
+- A song that matches on mood and energy but has terrible danceability might still rank well, potentially surprising users who care about danceability
+
+---
 
 ---
 
