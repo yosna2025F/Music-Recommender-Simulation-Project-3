@@ -142,14 +142,49 @@ You can add more tests in `tests/test_recommender.py`.
 
 Paste a sample of your recommender's output here as a text block so a reader can see what it produces:
 
-```
-# e.g.:
-# User profile: genre=indie, mood=chill, energy=low
-# Recommendations:
-#   1. ...
-#   2. ...
-#   3. ...
-```
+Loaded songs: 18
+
+Top recommendations:
+
+1. Golden Hour - Score: 4.93
+   Artist: Sunset Harbor
+   Why:
+     • Energy: 0.45 (target 0.50, tol ±0.25) (+2.25)
+     • Tempo: 88.00 (target 100.00, tol ±20) (+1.05)
+     • Danceability: 0.58 (target 0.60, tol ±0.15) (+0.93)
+     • Acousticness: 0.82 (target 0.70, tol ±0.2) (+0.70)
+
+2. Campfire Stories - Score: 4.77
+   Artist: Willow & Co.
+   Why:
+     • Energy: 0.50 (target 0.50, tol ±0.25) (+2.50)
+     • Tempo: 82.00 (target 100.00, tol ±20) (+0.83)
+     • Danceability: 0.57 (target 0.60, tol ±0.15) (+0.90)
+     • Acousticness: 0.88 (target 0.70, tol ±0.2) (+0.55)
+
+3. Focus Flow - Score: 4.55
+   Artist: LoRoom
+   Why:
+     • Energy: 0.40 (target 0.50, tol ±0.25) (+2.00)
+     • Tempo: 80.00 (target 100.00, tol ±20) (+0.75)
+     • Danceability: 0.60 (target 0.60, tol ±0.15) (+1.00)
+     • Acousticness: 0.78 (target 0.70, tol ±0.2) (+0.80)
+
+4. Coffee Shop Stories - Score: 4.30
+   Artist: Slow Stereo
+   Why:
+     • Energy: 0.37 (target 0.50, tol ±0.25) (+1.85)
+     • Tempo: 90.00 (target 100.00, tol ±20) (+1.12)
+     • Danceability: 0.54 (target 0.60, tol ±0.15) (+0.80)
+     • Acousticness: 0.89 (target 0.70, tol ±0.2) (+0.52)
+
+5. Midnight Coding - Score: 4.01
+   Artist: LoRoom
+   Why:
+     • Energy: 0.42 (target 0.50, tol ±0.25) (+2.10)
+     • Danceability: 0.62 (target 0.60, tol ±0.15) (+0.93)
+     • Acousticness: 0.71 (target 0.70, tol ±0.2) (+0.97)
+
 
 **Screenshot or video** *(optional)*: <!-- Insert a screenshot or demo video link here -->
 

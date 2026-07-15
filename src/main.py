@@ -14,6 +14,7 @@ from recommender import load_songs, recommend_songs
 
 def main() -> None:
     songs = load_songs("data/songs.csv") 
+    print(f"Loaded songs: {len(songs)}")
 
     # Starter example profile
     user_prefs = {"genre": "pop", "mood": "happy", "energy": 0.8}
@@ -21,12 +22,17 @@ def main() -> None:
     recommendations = recommend_songs(user_prefs, songs, k=5)
 
     print("\nTop recommendations:\n")
-    for rec in recommendations:
+    for i, rec in enumerate(recommendations, 1):
         # You decide the structure of each returned item.
         # A common pattern is: (song, score, explanation)
         song, score, explanation = rec
-        print(f"{song['title']} - Score: {score:.2f}")
-        print(f"Because: {explanation}")
+        print(f"{i}. {song['title']} - Score: {score:.2f}")
+        print(f"   Artist: {song['artist']}")
+        print(f"   Why:")
+        # Split explanation by " | " to show each reason as a bullet point
+        reasons = explanation.split(" | ") if explanation else []
+        for reason in reasons:
+            print(f"     • {reason}")
         print()
 
 
