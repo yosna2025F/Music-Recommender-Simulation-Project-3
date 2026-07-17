@@ -2,7 +2,7 @@
 
 ## 1. Model Name
 
-**VibeFinder 1.0**
+**RhythmRadar 1.0**
 
 ---
 
