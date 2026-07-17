@@ -11,7 +11,15 @@ Your goal is to:
 - Evaluate what your system gets right and wrong
 - Reflect on how this mirrors real world AI recommenders
 
-Replace this paragraph with your own summary of what your version does.
+this project implements a simple music recommender that scores songs based on user preferences and song attributes. The system demonstrates how AI recommenders work by matching songs to a user's taste profile using transparent, rule-based scoring.
+
+The recommender loads a catalog of songs from `data/songs.csv` and ranks them by a score computed from:
+- Genre and mood matching
+- Audio feature similarity (energy, tempo, danceability, acousticness)
+- User-defined tolerances and constraints
+
+Each recommendation includes an explanation of why a song was chosen, making the decision process transparent and interpretable.
+
 
 ---
 
@@ -142,6 +150,7 @@ You can add more tests in `tests/test_recommender.py`.
 
 Paste a sample of your recommender's output here as a text block so a reader can see what it produces:
 
+```
 Loaded songs: 18
 
 Top recommendations:
@@ -185,6 +194,192 @@ Top recommendations:
      • Danceability: 0.62 (target 0.60, tol ±0.15) (+0.93)
      • Acousticness: 0.71 (target 0.70, tol ±0.2) (+0.97)
 
+SEVERE_MUSICAL_SNOBBERY
+Loaded songs: 18
+
+Top recommendations:
+
+1. Coffee Shop Stories - Score: 5.63
+   Artist: Slow Stereo
+   Why:
+     • Genre exact match: 'jazz' (+3.0)
+     • Energy: 0.37 (target 0.45, tol ±0.08) — outside tolerance
+     • Tempo: 90.00 (target 95.00, tol ±8) (+1.03)
+     • Danceability: 0.54 (target 0.50, tol ±0.1) (+0.80)
+     • Acousticness: 0.89 (target 0.85, tol ±0.1) (+0.80)
+
+2. Golden Hour - Score: 4.79
+   Artist: Sunset Harbor
+   Why:
+     • Energy: 0.45 (target 0.45, tol ±0.08) (+2.50)
+     • Tempo: 88.00 (target 95.00, tol ±8) (+0.84)
+     • Danceability: 0.58 (target 0.50, tol ±0.1) (+0.60)
+     • Acousticness: 0.82 (target 0.85, tol ±0.1) (+0.85)
+
+3. Campfire Stories - Score: 3.22
+   Artist: Willow & Co.
+   Why:
+     • Energy: 0.50 (target 0.45, tol ±0.08) (+1.72)
+     • Tempo: 82.00 (target 95.00, tol ±8) — outside tolerance
+     • Danceability: 0.57 (target 0.50, tol ±0.1) (+0.65)
+     • Acousticness: 0.88 (target 0.85, tol ±0.1) (+0.85)
+
+4. Blue Horizon - Score: 3.21
+   Artist: Sapphire Lane
+   Why:
+     • Energy: 0.38 (target 0.45, tol ±0.08) (+1.41)
+     • Tempo: 76.00 (target 95.00, tol ±8) — outside tolerance
+     • Danceability: 0.49 (target 0.50, tol ±0.1) (+0.95)
+     • Acousticness: 0.82 (target 0.85, tol ±0.1) (+0.85)
+
+5. Focus Flow - Score: 2.87
+   Artist: LoRoom
+   Why:
+     • Energy: 0.40 (target 0.45, tol ±0.08) (+1.72)
+     • Tempo: 80.00 (target 95.00, tol ±8) — outside tolerance
+     • Danceability: 0.60 (target 0.50, tol ±0.1) (+0.50)
+     • Acousticness: 0.78 (target 0.85, tol ±0.1) (+0.65)
+
+PERFECTIONIST_IMPOSSIBLE
+
+Top recommendations:
+
+1. Sunrise City - Score: 3.00
+   Artist: Neon Echo
+   Why:
+     • Genre exact match: 'pop' (+3.0)
+     • Energy: 0.82 (target 0.75, exact match required) — outside tolerance
+     • Tempo: 118.00 (target 120.00, exact match required) — outside tolerance
+     • Danceability: 0.79 (target 0.80, exact match required) — outside tolerance
+     • Acousticness: 0.18 (target 0.20, exact match required) — outside tolerance
+
+2. Gym Hero - Score: 3.00
+   Artist: Max Pulse
+   Why:
+     • Genre exact match: 'pop' (+3.0)
+     • Energy: 0.93 (target 0.75, exact match required) — outside tolerance
+     • Tempo: 132.00 (target 120.00, exact match required) — outside tolerance
+     • Danceability: 0.88 (target 0.80, exact match required) — outside tolerance
+     • Acousticness: 0.05 (target 0.20, exact match required) — outside tolerance
+
+3. Night Drive Loop - Score: 2.50
+   Artist: Neon Echo
+   Why:
+     • Energy: 0.75 (target 0.75, exact match) (+2.50)
+     • Tempo: 110.00 (target 120.00, exact match required) — outside tolerance
+     • Danceability: 0.73 (target 0.80, exact match required) — outside tolerance
+     • Acousticness: 0.22 (target 0.20, exact match required) — outside tolerance
+
+4. Electro Drift - Score: 2.00
+   Artist: Nova Circuit
+   Why:
+     • Mood exact match: 'energetic' (+2.0)
+     • Energy: 0.89 (target 0.75, exact match required) — outside tolerance
+     • Tempo: 128.00 (target 120.00, exact match required) — outside tolerance
+     • Danceability: 0.92 (target 0.80, exact match required) — outside tolerance
+     • Acousticness: 0.10 (target 0.20, exact match required) — outside tolerance
+
+5. Midnight Coding - Score: 0.00
+   Artist: LoRoom
+   Why:
+     • Energy: 0.42 (target 0.75, exact match required) — outside tolerance
+     • Tempo: 78.00 (target 120.00, exact match required) — outside tolerance
+     • Danceability: 0.62 (target 0.80, exact match required) — outside tolerance
+     • Acousticness: 0.71 (target 0.20, exact match required) — outside tolerance
+
+GENRE_SELF_CONTRADICTION
+Loaded songs: 18
+
+Top recommendations:
+
+1. Blue Horizon - Score: 4.49
+   Artist: Sapphire Lane
+   Why:
+     • Energy: 0.38 (target 0.30, tol ±0.1) (+1.50)
+     • Tempo: 76.00 (target 75.00, tol ±10) (+1.42)
+     • Danceability: 0.49 (target 0.60, tol ±0.15) (+0.63)
+     • Acousticness: 0.82 (target 0.80, tol ±0.15) (+0.93)
+
+2. Coffee Shop Stories - Score: 3.12
+   Artist: Slow Stereo
+   Why:
+     • Energy: 0.37 (target 0.30, tol ±0.1) (+1.62)
+     • Tempo: 90.00 (target 75.00, tol ±10) — outside tolerance
+     • Danceability: 0.54 (target 0.60, tol ±0.15) (+0.80)
+     • Acousticness: 0.89 (target 0.80, tol ±0.15) (+0.70)
+
+3. Moonlit Waltz - Score: 3.12
+   Artist: Orion Strings
+   Why:
+     • Energy: 0.22 (target 0.30, tol ±0.1) (+1.50)
+     • Tempo: 70.00 (target 75.00, tol ±10) (+1.12)
+     • Danceability: 0.20 (target 0.60, tol ±0.15) — outside tolerance
+     • Acousticness: 0.95 (target 0.80, tol ±0.15) (+0.50)
+
+4. Campfire Stories - Score: 2.61
+   Artist: Willow & Co.
+   Why:
+     • Energy: 0.50 (target 0.30, tol ±0.1) — outside tolerance
+     • Tempo: 82.00 (target 75.00, tol ±10) (+0.98)
+     • Danceability: 0.57 (target 0.60, tol ±0.15) (+0.90)
+     • Acousticness: 0.88 (target 0.80, tol ±0.15) (+0.73)
+
+5. Golden Hour - Score: 1.87
+   Artist: Sunset Harbor
+   Why:
+     • Energy: 0.45 (target 0.30, tol ±0.1) — outside tolerance
+     • Tempo: 88.00 (target 75.00, tol ±10) — outside tolerance
+     • Danceability: 0.58 (target 0.60, tol ±0.15) (+0.93)
+     • Acousticness: 0.82 (target 0.80, tol ±0.15) (+0.93)
+
+TRAPPED_BY_LIMITS
+Loaded songs: 18
+
+Top recommendations:
+
+1. Night Drive Loop - Score: 3.00
+   Artist: Neon Echo
+   Why:
+     • Genre exact match: 'synthwave' (+3.0)
+     • Energy: 0.75 (target 0.85, tol ±0.02) — outside tolerance
+     • Tempo: 110.00 (target 130.00, tol ±5) — outside tolerance
+     • Danceability: 0.73 (target 0.75, tol ±0.02) — outside tolerance
+     • Acousticness: 0.22 (target 0.12, tol ±0.01) — outside tolerance
+
+2. Spacewalk Thoughts - Score: 1.50
+   Artist: Orbit Bloom
+   Why:
+     • Genre similar: 'ambient' is similar to 'electronic' (+1.5)
+     • Energy: 0.28 (target 0.85, tol ±0.02) — outside tolerance
+     • Tempo: 60.00 (target 130.00, tol ±5) — outside tolerance
+     • Danceability: 0.41 (target 0.75, tol ±0.02) — outside tolerance
+     • Acousticness: 0.92 (target 0.12, tol ±0.01) — outside tolerance
+
+3. Midnight Coding - Score: 0.00
+   Artist: LoRoom
+   Why:
+     • Energy: 0.42 (target 0.85, tol ±0.02) — outside tolerance
+     • Tempo: 78.00 (target 130.00, tol ±5) — outside tolerance
+     • Danceability: 0.62 (target 0.75, tol ±0.02) — outside tolerance
+     • Acousticness: 0.71 (target 0.12, tol ±0.01) — outside tolerance
+
+4. Library Rain - Score: 0.00
+   Artist: Paper Lanterns
+   Why:
+     • Energy: 0.35 (target 0.85, tol ±0.02) — outside tolerance
+     • Tempo: 72.00 (target 130.00, tol ±5) — outside tolerance
+     • Danceability: 0.58 (target 0.75, tol ±0.02) — outside tolerance
+     • Acousticness: 0.86 (target 0.12, tol ±0.01) — outside tolerance
+
+5. Coffee Shop Stories - Score: 0.00
+   Artist: Slow Stereo
+   Why:
+     • Energy: 0.37 (target 0.85, tol ±0.02) — outside tolerance
+     • Tempo: 90.00 (target 130.00, tol ±5) — outside tolerance
+     • Danceability: 0.54 (target 0.75, tol ±0.02) — outside tolerance
+     • Acousticness: 0.89 (target 0.12, tol ±0.01) — outside tolerance
+
+```
 
 **Screenshot or video** *(optional)*: <!-- Insert a screenshot or demo video link here -->
 
@@ -192,11 +387,7 @@ Top recommendations:
 
 ## Experiments You Tried
 
-Use this section to document the experiments you ran. For example:
-
-- What happened when you changed the weight on genre from 2.0 to 0.5
-- What happened when you added tempo or valence to the score
-- How did your system behave for different types of users
+Tested three adversarial user profiles to explore system robustness: (1) a jazz purist with strict energy and tempo tolerances (±0.08), which favored jazz matches but severely limited results to 3–4 songs; (2) a perfectionist with impossible exact-match constraints (±0.01), which returned mostly rejections despite strong genre matches; (3) conflicting preferences (jazz as both favorite and disliked), confirming hard rejects override genre bonuses. Findings confirmed that tight tolerances dramatically reduce recommendation diversity, and that genre weight (3.0 points) dominates scoring even when other features misalign.
 
 ---
 
@@ -212,6 +403,14 @@ Examples:
 
 You will go deeper on this in your model card.
 
+- **Small catalog:** Only 18 songs limits diversity and excludes emerging artists
+- **Genre dominance:** Genre weight (3.0 points) can override better feature matches, creating filter bubbles
+- **No context awareness:** One profile cannot adapt to different listening scenarios (studying, working out, etc.)
+- **Sharp tolerance boundaries:** Songs just outside tolerance windows score 0 instead of gracefully degrading
+- **No personalization:** Without listening history or collaborative filtering, new users face the cold-start problem
+- **Conflict handling:** Hard rejects override matches, potentially confusing if a genre is both favorite and disliked
+
+
 ---
 
 ## Reflection
@@ -225,5 +424,8 @@ Write 1 to 2 paragraphs here about what you learned:
 - about how recommenders turn data into predictions
 - about where bias or unfairness could show up in systems like this
 
+Recommenders turn data into predictions by assigning numerical scores to items based on how well they match user preferences. In this system, songs are scored by computing weighted sums of features (genre, mood, energy, etc.), with each feature contributing points based on how close it aligns with the user's profile. The weighting choices, how many points each feature receives, directly translate user priorities into a ranking. However, these weightings embed **human judgment**, deciding that genre is worth 3.0 points while danceability is worth 1.0 point is a design choice, not an objective fact. This means recommenders are never neutral, they always reflect the preferences baked into their scoring rules.
+
+Bias and unfairness emerge at every step. **Data biases** occur when the catalog is small or skewed (only 18 songs here), so rare genres or artists are underrepresented. **Design biases** happen through feature weighting (genre dominance can trap users in filter bubbles) and hard constraints (songs just outside tolerance windows are rejected entirely). **User biases** occur because new users without listening history are all pushed toward the same default profile. In real systems, these problems scale dramatically, algorithms trained on millions of users' data can perpetuate historical inequities, recommendation diversity shrinks as users get "trapped" in algorithmic bubbles, and marginalized artists or tastes are systematically deprioritized. The key insight is that **bias is not a bug, it's baked into the design choices**, and we must deliberately architect systems for fairness, diversity, and transparency to counteract it.
 
 

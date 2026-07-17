@@ -134,22 +134,37 @@ def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
     genre_similarity = user_prefs.get("genre_similarity", {})
     song_genre = song.get("genre", "")
     
+    genre_match = False
     if song_genre in favorite_genres:
         score += 3.0
         reasons.append(f"Genre exact match: '{song_genre}' (+3.0)")
-    elif song_genre in genre_similarity.get(favorite_genres[0] if favorite_genres else "", []):
-        score += 1.5
-        reasons.append(f"Genre similar: '{song_genre}' is similar to '{favorite_genres[0]}' (+1.5)")
-    # else: genre doesn't match, contribute 0 points (don't add to reasons)
-    
+        genre_match = True
+    else:
+        for fav in favorite_genres:
+            if song_genre in genre_similarity.get(fav, []):
+                score += 1.5
+                reasons.append(f"Genre similar: '{song_genre}' is similar to '{fav}' (+1.5)")
+                genre_match = True
+                break
+
+    if favorite_genres and not genre_match:
+        base_genre_penalty = user_prefs.get("genre_penalty", 0.4)
+        scale = max(1.0, 2.0 / len(favorite_genres))
+        penalty = round(base_genre_penalty * scale, 2)
+        score -= penalty
+        reasons.append(f"Genre mismatch: '{song_genre}' is not preferred or similar (-{penalty:.2f})")
+
     # Mood scoring
     favorite_mood = user_prefs.get("favorite_mood", "")
     song_mood = song.get("mood", "")
-    
-    if song_mood == favorite_mood:
+
+    if song_mood == favorite_mood and favorite_mood:
         score += 2.0
         reasons.append(f"Mood exact match: '{song_mood}' (+2.0)")
-    # else: mood doesn't match, contribute 0 points
+    elif favorite_mood:
+        mood_penalty = user_prefs.get("mood_penalty", 0.4)
+        score -= mood_penalty
+        reasons.append(f"Mood mismatch: '{song_mood}' != '{favorite_mood}' (-{mood_penalty:.2f})")
     
     # ============================================================================
     # STAGE 3: NUMERICAL FEATURES (Distance-based scoring with tolerance bands)
@@ -166,8 +181,18 @@ def score_song(user_prefs: Dict, song: Dict) -> Tuple[float, List[str]]:
         """Score a numerical feature using distance-based formula with tolerance band."""
         distance = abs(target - song_value)
         
+        if tolerance <= 0.0:
+            if distance == 0.0:
+                points = max_points
+                reason = f"{feature_name}: {song_value:.2f} (target {target:.2f}, exact match) (+{points:.2f})"
+                return (points, reason)
+            reason = f"{feature_name}: {song_value:.2f} (target {target:.2f}, exact match required) — outside tolerance"
+            return (0.0, reason)
+
         if distance > tolerance:
-            return (0.0, None)
+            # Outside tolerance: no points, but still explain why
+            reason = f"{feature_name}: {song_value:.2f} (target {target:.2f}, tol ±{tolerance}) — outside tolerance"
+            return (0.0, reason)
         
         # Award points proportional to closeness
         points = max_points * (1.0 - distance / (2.0 * tolerance))

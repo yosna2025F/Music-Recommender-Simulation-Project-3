@@ -1,111 +1,55 @@
 # 🎧 Model Card: Music Recommender Simulation
 
-## 1. Model Name  
+## 1. Model Name
 
-Give your model a short, descriptive name.  
-Example: **VibeFinder 1.0**  
-
----
-
-## 2. Intended Use  
-
-Describe what your recommender is designed to do and who it is for. 
-
-Prompts:  
-
-- What kind of recommendations does it generate  
-- What assumptions does it make about the user  
-- Is this for real users or classroom exploration  
+**VibeFinder 1.0**
 
 ---
 
-## 3. How the Model Works  
+## 2. Goal / Task
 
-Explain your scoring approach in simple language.  
-
-Prompts:  
-
-- What features of each song are used (genre, energy, mood, etc.)  
-- What user preferences are considered  
-- How does the model turn those into a score  
-- What changes did you make from the starter logic  
-
-Avoid code here. Pretend you are explaining the idea to a friend who does not program.
+This recommender tries to suggest songs that match a user's stated mood and genre taste. It uses numeric preferences like energy, tempo, danceability, and acousticness. It is designed to help explore a small song catalog with a simple content-based score.
 
 ---
 
-## 4. Data  
+## 3. Data Used
 
-Describe the dataset the model uses.  
-
-Prompts:  
-
-- How many songs are in the catalog  
-- What genres or moods are represented  
-- Did you add or remove data  
-- Are there parts of musical taste missing in the dataset  
+The catalog has 18 songs. Each song includes title, artist, genre, mood, energy, tempo, valence, danceability, and acousticness. The data covers pop, lofi, rock, ambient, jazz, folk, metal, classical, and a few other styles. It does not include play counts, user history, artist similarity, or lyrics.
 
 ---
 
-## 5. Strengths  
+## 4. Algorithm Summary
 
-Where does your system seem to work well  
-
-Prompts:  
-
-- User types for which it gives reasonable results  
-- Any patterns you think your scoring captures correctly  
-- Cases where the recommendations matched your intuition  
+The model gives points when a song matches the user's genre or mood. It also adds points when a song is close to the target energy, tempo, danceability, and acousticness. If a song is in the disliked genre or too high energy, it can be rejected entirely. The final ranking is based on the total score.
 
 ---
 
-## 6. Limitations and Bias 
+## 5. Observed Behavior / Biases
 
-Where the system struggles or behaves unfairly. 
-
-Prompts:  
-
-- Features it does not consider  
-- Genres or moods that are underrepresented  
-- Cases where the system overfits to one preference  
-- Ways the scoring might unintentionally favor some users  
+The system works well for clear genre and mood tastes. It struggles when a profile is too strict or contradictory. Narrow tolerances can create a filter bubble that returns few songs. Manual genre similarity and fixed penalties can also favor common tastes and undercount rare genres.
 
 ---
 
-## 7. Evaluation  
+## 6. Evaluation Process
 
-How you checked whether the recommender behaved as expected. 
-
-Prompts:  
-
-- Which user profiles you tested  
-- What you looked for in the recommendations  
-- What surprised you  
-- Any simple tests or comparisons you ran  
-
-No need for numeric metrics unless you created some.
+I tested normal profiles like happy pop, chill lofi, and intense rock. I also tested edge profiles with very narrow tolerances, impossible energy limits, and genre contradictions. I compared which songs came back and why. For example, the happy pop profile preferred high-energy pop songs, while the chill lofi profile shifted to mellow, acoustic tracks.
 
 ---
 
-## 8. Future Work  
+## 7. Intended Use and Non-Intended Use
 
-Ideas for how you would improve the model next.  
-
-Prompts:  
-
-- Additional features or preferences  
-- Better ways to explain recommendations  
-- Improving diversity among the top results  
-- Handling more complex user tastes  
+This system is meant for classroom exploration and simple playlist-style matching. It is good for learning how song features and preferences combine. It is not meant for real commercial recommendation, personal listening history, or replacing a full streaming service.
 
 ---
 
-## 9. Personal Reflection  
+## 8. Ideas for Improvement
 
-A few sentences about your experience.  
+- Add a way to relax tolerances when too few songs match.
+- Use more data like popularity, user history, or artist similarity.
+- Add a small diversity step so the top list is not too narrow.
 
-Prompts:  
+---
 
-- What you learned about recommender systems  
-- Something unexpected or interesting you discovered  
-- How this changed the way you think about music recommendation apps  
+## 9. Personal Reflection
+
+I learned that simple scoring can work but is easy to overfit. The system is good at matching explicit energy and genre asks. It is less good when users want very specific or unusual tastes. This project shows how much care is needed to avoid filter bubbles.
